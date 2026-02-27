@@ -1,0 +1,40 @@
+services:
+  # FalkorDB Graph Database (Redis-based)
+  # Note: FalkorDB is a Redis module for graph databases
+  # Uses OpenCypher query language, compatible with Neo4j syntax
+  falkordb:
+    container_name: falkordb-graph
+    image: falkordb/falkordb:latest
+    ports:
+      - "6379:6379"
+      - "3000:3000"
+    volumes:
+      - ./data:/var/lib/falkordb/data
+      
+
+  # Application (uncomment when ready to deploy)
+  # app:
+  #   build:
+  #     context: .
+  #     dockerfile: docker/Dockerfile
+  #   container_name: agentic-rag-app
+  #   ports:
+  #     - "8000:8000"
+  #     - "8501:8501"
+  #   environment:
+  #     - FALKORDB_HOST=falkordb
+  #     - FALKORDB_PORT=6379
+  #   env_file:
+  #     - .env
+  #   volumes:
+  #     - ./data:/app/data
+  #     - ./src:/app/src
+  #   depends_on:
+  #     - falkordb
+
+volumes:
+  falkordb_data:
+
+networks:
+  default:
+    name: agentic-rag-network

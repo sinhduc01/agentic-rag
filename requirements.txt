@@ -1,0 +1,40 @@
+# Core Framework
+fastapi
+uvicorn[standard]
+streamlit
+pydantic
+pydantic-settings
+python-dotenv
+
+# LangChain & LangGraph
+langchain
+langgraph
+langchain-google-genai
+langchain-milvus
+langchain-community
+langchain-text-splitters
+
+# Vector & Graph Databases
+pymilvus
+pymilvus[model]
+falkordb
+redis
+
+# PDF Processing
+docling
+pymupdf4llm
+pypdf2
+pymupdf
+Pillow
+
+# NLP & Entity Extraction
+spacy
+tiktoken
+
+# Utilities
+loguru
+tenacity
+httpx
+requests
+python-multipart
+openai
